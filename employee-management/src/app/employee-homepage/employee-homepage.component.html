@@ -1,0 +1,12 @@
+
+<div class="page">
+  <h1>Employee Management System</h1>
+
+  <app-add-employee
+    (employeeSaved)="refreshEmployeeList()">
+  </app-add-employee>
+
+  <app-list-employee
+    (employeeChanged)="refreshEmployeeList()">
+  </app-list-employee>
+</div>

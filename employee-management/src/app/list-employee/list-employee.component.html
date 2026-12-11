@@ -1,0 +1,76 @@
+
+<section class="list-card">
+  <h2>Employee List</h2>
+
+  <p *ngIf="loading">Loading employees...</p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <p class="success" *ngIf="actionMessage">
+    {{ actionMessage }}
+  </p>
+
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Employee Age</th>
+          <th>Employee Salary</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let employee of employees">
+          <td>{{ employee.id }}</td>
+
+          <td>
+            {{ employee.employee_name || employee.name }}
+          </td>
+
+          <td>
+            {{ employee.employee_age || employee.age }}
+          </td>
+
+          <td>
+            {{ employee.employee_salary || employee.salary }}
+          </td>
+
+          <td class="actions">
+            <button
+              type="button"
+              class="edit-btn"
+              (click)="editEmployee(employee.id)">
+              Edit
+            </button>
+
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="deleteEmployee(employee.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="employees.length === 0">
+          <td colspan="5" class="empty">
+            No employees found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button
+    type="button"
+    class="refresh-btn"
+    (click)="loadEmployees()"
+    [disabled]="loading">
+    Refresh List
+  </button>
+</section>

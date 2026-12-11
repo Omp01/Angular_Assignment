@@ -1,0 +1,76 @@
+
+<section class="form-card">
+  <h2>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="name">Employee Name</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Enter employee name">
+
+      <small class="error" *ngIf="f['name'].touched && f['name'].hasError('required')">
+        Name is required.
+      </small>
+
+      <small class="error" *ngIf="f['name'].touched && f['name'].hasError('pattern')">
+        Enter alphabets and spaces only.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="salary">Salary</label>
+      <input
+        id="salary"
+        type="text"
+        inputmode="numeric"
+        formControlName="salary"
+        placeholder="Enter salary">
+
+      <small class="error" *ngIf="f['salary'].touched && f['salary'].hasError('required')">
+        Salary is required.
+      </small>
+
+      <small class="error" *ngIf="f['salary'].touched && f['salary'].hasError('pattern')">
+        Salary must contain digits only.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age</label>
+      <input
+        id="age"
+        type="number"
+        min="18"
+        max="100"
+        formControlName="age"
+        placeholder="Enter age">
+
+      <small class="error" *ngIf="f['age'].touched && f['age'].invalid">
+        Enter an age between 18 and 100 using digits only.
+      </small>
+    </div>
+
+    <div class="button-row">
+      <button
+        type="submit"
+        [disabled]="employeeForm.invalid || loading">
+        {{ loading ? 'Please wait...' : (isEditMode ? 'Update Employee' : 'Add Employee') }}
+      </button>
+
+      <button
+        type="button"
+        class="secondary"
+        *ngIf="isEditMode"
+        (click)="cancelEdit()">
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</section>
